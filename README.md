@@ -1,73 +1,57 @@
-# Welcome to your Lovable project
+# AdRewards (AdLaunch): rewarded video-ad platform for mobile operators
 
-## Project info
+**AdRewards is a rewarded video advertising platform for telecom operators. Marketers run video campaigns. Subscribers get an SMS link, watch the ad on a zero-rated page and earn a reward. Admins control budgets, fraud and payouts.**
 
-**URL**: https://lovable.dev/projects/e905a4d5-723e-4f3f-84a6-6187e8aa02b3
+This repo is the web front end: the landing page, the marketer portal, the admin portal and the subscriber watch page. The API is [adplus-backend](https://github.com/bereket-09/adplus-backend) (Express + MongoDB).
 
-## How can I edit this code?
+![AdRewards landing page](docs/screenshots/landing.png)
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+**Marketer portal** (`/marketer`)
+- A campaign dashboard and analytics: views, completion rate and engagement.
+- Create campaigns and upload video ads.
+- Campaign detail with a viewer list (CSV/PDF export), and a per-subscriber (MSISDN) view.
+- Reports, settings and password update.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/e905a4d5-723e-4f3f-84a6-6187e8aa02b3) and start prompting.
+**Admin portal** (`/admin`)
+- A platform dashboard: views, active marketers and campaigns, revenue, engagement and system health.
+- Manage marketers and campaigns.
+- Analytics, fraud monitor and budget controls.
+- Customer lookup by MSISDN.
+- **SMS trigger simulator**: send a test SMS to a mobile number and preview it on a simulated phone.
 
-Changes made via Lovable will be committed automatically to this repo.
+**Subscriber watch page** (`/watch`)
+- A mobile-first, zero-rated page that plays the ad from the SMS link, tracks start and completion, and confirms the reward.
 
-**Use your preferred IDE**
+| Admin dashboard | SMS trigger simulator |
+|---|---|
+| ![Admin dashboard with KPI cards, view trends and top campaigns](docs/screenshots/admin.png) | ![Handset simulator: enter a mobile number and preview the SMS on a phone](docs/screenshots/simulator.png) |
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+> The screenshots come from a local run with no backend connected, so the dashboards show zeros and empty charts. No real campaign or subscriber data is shown.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Tech stack
 
-Follow these steps:
+React 18, TypeScript, Vite, Tailwind CSS and shadcn/ui (Radix UI), TanStack Query, Recharts, and jsPDF for report export.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Run it locally
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm install
+npm run dev        # http://localhost:8080
+npm run build      # production build in dist/
 ```
 
-**Edit a file directly in GitHub**
+Set the backend URL in [`src/config/api.ts`](src/config/api.ts) (`API_CONFIG.BASE_URL`). To run the full stack, start [adplus-backend](https://github.com/bereket-09/adplus-backend) locally and point `BASE_URL` at it.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Project layout
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/e905a4d5-723e-4f3f-84a6-6187e8aa02b3) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```
+src/pages/Index.tsx             landing page
+src/pages/SubscriberPortal.tsx  subscriber watch page (/watch)
+src/pages/marketer/             marketer portal pages
+src/pages/admin/                admin portal pages (incl. fraud, budget, simulator)
+src/components/analytics/       KPI cards, funnel chart, filters, export
+src/config/api.ts               API base URL and endpoints
+src/services/api.ts             API client
+```
